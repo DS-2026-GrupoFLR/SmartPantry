@@ -36,3 +36,12 @@ Cadena de conexión local utilizada por el grupo (autenticación integrada de Wi
     "Default": "Server=.\\SQLEXPRESS;Database=SmartPantry;Trusted_Connection=True;TrustServerCertificate=True"
   }
 }
+## Verificación de Entrega — TP09: Protección de AppServices y Bearer en Swagger
+
+El desarrollo del **TP09** fue implementado e integrado inicialmente en `main` mediante el PR interno `#20` (asociado al Issue `#18`) y promovido posteriormente al entorno `stg`. Este PR formaliza su registro de entrega docente en `stg`.
+
+### Alcance verificado
+* **Autorización de servicios (`SmartPantry.Application`):** Aplicación del atributo `[Authorize]` en los servicios de aplicación (`PantryItemAppService`) y filtrado estricto de datos por usuario autenticado mediante `ICurrentUser`.
+* **Configuración de Swagger (`SmartPantry.HttpApi.Host`):** Habilitación de esquema de seguridad `Bearer` (OAuth2 / JWT) en Swagger UI para ejecutar pruebas autenticadas desde la documentación interactiva.
+* **Seguridad y aislamiento de datos:** Rechazo con `401 Unauthorized` ante peticiones sin sesión válida y con `404 Not Found` (`EntityNotFoundException`) al intentar acceder o modificar recursos pertenecientes a otro usuario.
+* **Pruebas automatizadas (`SmartPantry.EntityFrameworkCore.Tests`):** Verificación mediante tests de integración de que un usuario autenticado no puede consultar, editar, consumir ni eliminar ítems ajenos.
